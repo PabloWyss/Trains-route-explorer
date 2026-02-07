@@ -1,0 +1,19 @@
+@use '../../styles/variables' as *;
+@use '../../styles/mixins' as *;
+
+.layout {
+  flex: 1;
+  padding: $space-lg;
+
+  @include md {
+    padding: $space-xl $space-lg;
+  }
+}
+
+.container {
+  max-width: $max-width;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: $space-xl;
+}

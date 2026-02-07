@@ -1,0 +1,97 @@
+@use 'sass:color';
+@use '../../styles/variables' as *;
+@use '../../styles/mixins' as *;
+
+.panel {
+  @include card;
+  padding: $space-lg;
+  animation: slide-in-right $transition-slow forwards;
+  display: flex;
+  flex-direction: column;
+  gap: $space-lg;
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: $space-md;
+}
+
+.summary {
+  display: flex;
+  flex-direction: column;
+  gap: $space-xs;
+  min-width: 0;
+}
+
+.title {
+  font-size: $font-size-md;
+  font-weight: $font-weight-bold;
+  color: $color-text;
+  line-height: 1.3;
+}
+
+.titleArrow {
+  color: $color-primary;
+}
+
+.meta {
+  display: flex;
+  align-items: center;
+  gap: $space-sm;
+  font-size: $font-size-sm;
+  color: $color-text-secondary;
+  flex-wrap: wrap;
+}
+
+.dot {
+  color: $color-text-muted;
+}
+
+.closeBtn {
+  @include button-base;
+  @include focus-ring;
+  background: $color-border-light;
+  color: $color-text-muted;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border-radius: $border-radius-full;
+  font-size: $font-size-sm;
+  flex-shrink: 0;
+
+  &:hover {
+    background: $color-border;
+    color: $color-text;
+  }
+}
+
+.timeline {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+// ── Transfer indicator ──
+.transfer {
+  display: flex;
+  align-items: center;
+  gap: $space-sm;
+  padding: $space-sm $space-lg;
+  margin: $space-xs 0 $space-xs 0;
+  background: color.adjust($color-warning, $lightness: 38%);
+  border-radius: $border-radius-sm;
+  border-left: 3px solid $color-warning;
+}
+
+.transferIcon {
+  font-size: $font-size-md;
+  color: $color-warning;
+}
+
+.transferText {
+  font-size: $font-size-sm;
+  font-weight: $font-weight-medium;
+  color: $color-text-secondary;
+}

@@ -1,0 +1,36 @@
+@use './styles/variables' as *;
+@use './styles/mixins' as *;
+
+.content {
+  display: flex;
+  flex-direction: column;
+  gap: $space-xl;
+
+  @include lg {
+    flex-direction: row;
+    align-items: flex-start;
+  }
+}
+
+.resultsColumn {
+  flex: 1;
+  min-width: 0;
+
+  @include lg {
+    max-width: 420px;
+  }
+}
+
+.detailsColumn {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: $space-lg;
+  animation: fade-in $transition-base forwards;
+
+  @include lg {
+    position: sticky;
+    top: calc($header-height + $space-xl);
+  }
+}

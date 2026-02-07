@@ -1,0 +1,63 @@
+@use '../../styles/variables' as *;
+@use '../../styles/mixins' as *;
+
+.header {
+  background: $color-bg-card;
+  border-bottom: 3px solid $color-primary;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  box-shadow: $shadow-sm;
+}
+
+.inner {
+  max-width: $max-width;
+  margin: 0 auto;
+  padding: $space-md $space-lg;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: $space-md;
+}
+
+.logoMark {
+  width: 36px;
+  height: 36px;
+  background: $color-primary;
+  border-radius: $border-radius-sm;
+  flex-shrink: 0;
+  position: relative;
+
+  &::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 18px;
+    height: 3px;
+    background: white;
+    border-radius: 2px;
+    box-shadow: 0 -6px 0 white, 0 6px 0 white;
+  }
+}
+
+.title {
+  font-size: $font-size-lg;
+  font-weight: $font-weight-bold;
+  color: $color-text;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+}
+
+.subtitle {
+  font-size: $font-size-sm;
+  color: $color-text-muted;
+  font-weight: $font-weight-normal;
+  line-height: 1.3;
+}

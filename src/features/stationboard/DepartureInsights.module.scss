@@ -1,0 +1,209 @@
+@use '../../styles/variables' as *;
+@use '../../styles/mixins' as *;
+
+$insight-bg: #1b1f2a;
+$insight-surface: #242938;
+$insight-header: #151823;
+$insight-accent: #ffcc00;
+$insight-text: #e8ecf0;
+$insight-text-dim: #6b7280;
+$insight-border: #2e3446;
+
+.insights {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: $space-sm;
+  padding: $space-md $space-lg;
+  background: $insight-header;
+  border-top: 1px solid $insight-border;
+  animation: insights-in 0.4s ease forwards;
+
+  @include sm {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  @include md {
+    grid-template-columns: 2fr 1fr 1.5fr 1fr;
+  }
+}
+
+@keyframes insights-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+// ── Service mix ──
+.mixCard {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.mixLabel,
+.destLabel,
+.platLabel {
+  font-size: 10px;
+  font-weight: $font-weight-semibold;
+  color: $insight-text-dim;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+}
+
+.mixBar {
+  display: flex;
+  height: 6px;
+  border-radius: 3px;
+  overflow: hidden;
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.mixSegment {
+  transition: width 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+  min-width: 2px;
+}
+
+.mixLegend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 10px;
+}
+
+.legendItem {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 10px;
+  color: $insight-text-dim;
+}
+
+.legendDot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.legendCount {
+  color: $insight-text;
+  font-weight: $font-weight-bold;
+  margin-left: 1px;
+}
+
+// ── Countdown ──
+.countdownCard {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  padding: $space-sm;
+  background: $insight-surface;
+  border-radius: $border-radius-sm;
+  border: 1px solid $insight-border;
+}
+
+.countdownLabel {
+  font-size: 10px;
+  font-weight: $font-weight-semibold;
+  color: $insight-text-dim;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+}
+
+.countdownValue {
+  font-family: 'SF Mono', 'Fira Code', 'Courier New', monospace;
+  font-size: $font-size-xl;
+  font-weight: $font-weight-bold;
+  color: $insight-accent;
+  line-height: 1;
+}
+
+.countdownDigit {
+  display: inline-block;
+  min-width: 2ch;
+  text-align: center;
+}
+
+.countdownSep {
+  animation: blink-sep 1s step-end infinite;
+}
+
+@keyframes blink-sep {
+  50% { opacity: 0.2; }
+}
+
+.countdownNow {
+  color: #22c55e;
+  letter-spacing: 0.1em;
+}
+
+.countdownTrain {
+  font-size: 10px;
+  color: $insight-text-dim;
+  text-align: center;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 100%;
+}
+
+// ── Top destinations ──
+.destCard {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.destRow {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: $space-sm;
+}
+
+.destName {
+  font-size: 11px;
+  color: $insight-text;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.destCount {
+  font-size: 10px;
+  color: $insight-accent;
+  font-weight: $font-weight-bold;
+  flex-shrink: 0;
+}
+
+// ── Busiest platform ──
+.platCard {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  padding: $space-sm;
+  background: $insight-surface;
+  border-radius: $border-radius-sm;
+  border: 1px solid $insight-border;
+}
+
+.platNumber {
+  font-family: 'SF Mono', 'Fira Code', 'Courier New', monospace;
+  font-size: $font-size-xl;
+  font-weight: $font-weight-bold;
+  color: $insight-accent;
+  line-height: 1;
+}
+
+.platCount {
+  font-size: 10px;
+  color: $insight-text-dim;
+}

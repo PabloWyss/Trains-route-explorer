@@ -1,0 +1,87 @@
+@use '../../styles/variables' as *;
+@use '../../styles/mixins' as *;
+
+.card {
+  @include card;
+  @include card-hover;
+  @include focus-ring;
+  display: flex;
+  flex-direction: column;
+  gap: $space-sm;
+  padding: $space-md $space-lg;
+  cursor: pointer;
+  text-align: left;
+  width: 100%;
+
+  &.selected {
+    border-color: $color-primary;
+    box-shadow: 0 0 0 2px rgba($color-primary, 0.15), $shadow-md;
+    background: $color-primary-bg;
+  }
+}
+
+.times {
+  display: flex;
+  align-items: baseline;
+  gap: $space-sm;
+}
+
+.departure,
+.arrival {
+  font-size: $font-size-lg;
+  font-weight: $font-weight-bold;
+  color: $color-text;
+}
+
+.arrow {
+  color: $color-text-muted;
+  font-size: $font-size-md;
+}
+
+.meta {
+  display: flex;
+  align-items: center;
+  gap: $space-sm;
+  font-size: $font-size-sm;
+  color: $color-text-secondary;
+}
+
+.duration {
+  font-weight: $font-weight-medium;
+}
+
+.separator {
+  color: $color-text-muted;
+}
+
+.transfers {
+  color: $color-text-secondary;
+}
+
+.products {
+  display: flex;
+  flex-wrap: wrap;
+  gap: $space-xs;
+}
+
+.badge {
+  display: inline-block;
+  padding: 2px 8px;
+  background: $color-transfer-badge;
+  color: white;
+  font-size: $font-size-xs;
+  font-weight: $font-weight-semibold;
+  border-radius: $border-radius-full;
+  letter-spacing: 0.02em;
+}
+
+.platforms {
+  display: flex;
+  gap: $space-md;
+  font-size: $font-size-xs;
+  color: $color-text-muted;
+}
+
+.platform {
+  font-weight: $font-weight-medium;
+}
